@@ -6,24 +6,38 @@ export const refreshSessionController = controllerWrapper(async (req, res) => {
   const refreshToken = req.cookies?.refreshToken;
   const sessionId = req.cookies?.sessionId;
 
-  const session = await refreshAuthSession(refreshToken, sessionId);
+  // No session is a valid anonymous state. Never turn it into a 401.
+  if (!refreshToken || !sessionId) {
+    clearAuthCookies(res);
+    return res.status(204).send();
+  }
 
-  setAuthCookies(res, session.refreshToken, session.sessionId);
+  try {
+    const session = await refreshAuthSession(refreshToken, sessionId);
+    setAuthCookies(res, session.refreshToken, session.sessionId);
 
-  res.status(200).json({
-    data: {
-      accessToken: session.accessToken,
-    },
-    message: 'Successfully refreshed a session!',
-  });
+    return res.status(200).json({
+      data: { accessToken: session.accessToken },
+      message: 'Successfully refreshed a session!',
+    });
+  } catch (error) {
+    // An expired/invalid refresh cookie means the visitor is simply a guest.
+    // Clear stale cookies so registration/login remain available.
+    if (error?.status === 401) {
+      clearAuthCookies(res);
+      return res.status(204).send();
+    }
+    throw error;
+  }
 });
 
 export const logoutSessionController = controllerWrapper(async (req, res) => {
   const sessionId = req.cookies?.sessionId;
 
-  await logoutAuthSession(sessionId);
+  if (sessionId) {
+    await logoutAuthSession(sessionId);
+  }
 
   clearAuthCookies(res);
-
-  res.status(204).send();
+  return res.status(204).send();
 });

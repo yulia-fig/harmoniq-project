@@ -1,25 +1,25 @@
 import * as Yup from "yup";
 
-// 1. Регулярний вираз для імені (лише літери різних алфавітів, пробіли та дефіси)
 export const NAME_REGEXP = /^[A-Za-zА-Яа-яЁёІіЇїЄєҐґ'\s-]+$/;
-
-// 2. Регулярний вираз для email: локальна частина @ домен . TLD (мінімум 2 символи)
 export const EMAIL_REGEXP =
   /^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$/;
-
-// 3. Регулярний вираз для складності пароля (мінімум 1 велика, 1 мала, 1 цифра, 1 спецсимвол)
 export const PASSWORD_REGEXP = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/;
+
+// Do not call String#trim directly from validation transforms. Forms can be
+// hydrated from old/corrupt localStorage data, where a field may be missing.
+const safeTrim = (value: unknown): unknown =>
+  typeof value === "string" ? value.trim() : value;
 
 export const registerSchema = Yup.object({
   name: Yup.string()
-    .trim()
+    .transform((value) => safeTrim(value) as string | undefined)
     .required("Name is required")
     .min(2, "Name must be at least 2 characters")
     .max(32, "Name must be at most 32 characters")
     .matches(NAME_REGEXP, "Name must not contain numbers or special characters"),
 
   email: Yup.string()
-    .trim()
+    .transform((value) => safeTrim(value) as string | undefined)
     .required("Email is required")
     .max(64, "Email must be at most 64 characters")
     .matches(EMAIL_REGEXP, "Invalid email format"),

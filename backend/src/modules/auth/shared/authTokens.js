@@ -9,7 +9,7 @@ export const createAccessToken = (user) => {
     },
     env.accessTokenSecret,
     {
-      expiresIn: '15m',
+      expiresIn: '1h',
     },
   );
 };

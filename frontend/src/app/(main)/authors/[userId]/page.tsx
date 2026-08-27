@@ -25,27 +25,21 @@ export default function AuthorPage({ params }: AuthorPageProps) {
     const loadAuthor = async () => {
       try {
         const { userId } = await params;
-
         setUserId(userId);
-
         const data = await getAuthorById(userId);
         setAuthor(data);
       } catch {
-        toast.error("Не вдалося завантажити автора", {
-          id: "author-load-error",
-        });
+        toast.error("Не вдалося завантажити автора", { id: "author-load-error" });
         router.replace("/authors");
       }
     };
-
     loadAuthor();
   }, [params, router]);
 
-  if (!author || !userId) {
-    return "Loading...";
-  }
+  if (!author || !userId) return "Loading...";
 
-  const firstName = author.name.split(" ")[0];
+  const authorName = typeof author.name === "string" ? author.name.trim() : "";
+  const firstName = authorName.split(/\s+/)[0] || "Unknown";
 
   return (
     <section className={styles.page}>
@@ -54,7 +48,7 @@ export default function AuthorPage({ params }: AuthorPageProps) {
           <div className={styles.avatarWrapper}>
             <Image
               src={getAvatarSrc(author.avatarUrl)}
-              alt={author.name}
+              alt={authorName || "Unknown author"}
               fill
               loading="eager"
               className={styles.avatar}

@@ -7,7 +7,6 @@ type AuthState = {
   isAuthenticated: boolean;
   isRefreshing: boolean;
   isInitialized: boolean;
-
   setSession: (user: User, accessToken: string) => void;
   updateUser: (user: Partial<User>) => void;
   clearSession: () => void;
@@ -21,38 +20,9 @@ export const useAuthStore = create<AuthState>((set) => ({
   isAuthenticated: false,
   isRefreshing: false,
   isInitialized: false,
-
-  setSession: (user, accessToken) =>
-    set({
-      user,
-      accessToken,
-      isAuthenticated: true,
-    }),
-
-  updateUser: (updatedUser) =>
-    set((state) => ({
-      user: state.user
-        ? {
-            ...state.user,
-            ...updatedUser,
-          }
-        : null,
-    })),
-
-  clearSession: () =>
-    set({
-      user: null,
-      accessToken: null,
-      isAuthenticated: false,
-    }),
-
-  setRefreshing: (isRefreshing) =>
-    set({
-      isRefreshing,
-    }),
-
-  setInitialized: (isInitialized) =>
-    set({
-      isInitialized,
-    }),
+  setSession: (user, accessToken) => set({ user, accessToken, isAuthenticated: true }),
+  updateUser: (updatedUser) => set((state) => ({ user: state.user ? { ...state.user, ...updatedUser } : null })),
+  clearSession: () => set({ user: null, accessToken: null, isAuthenticated: false }),
+  setRefreshing: (isRefreshing) => set({ isRefreshing }),
+  setInitialized: (isInitialized) => set({ isInitialized }),
 }));

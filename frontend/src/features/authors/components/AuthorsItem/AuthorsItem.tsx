@@ -10,20 +10,22 @@ type AuthorsItemProps = {
 };
 
 export default function AuthorsItem({ author }: AuthorsItemProps) {
-  const firstName = author.name.split(' ')[0];
-const displayedName = firstName.length > 10 ? `${firstName.slice(0, 8)}...` : firstName;
+  const authorName = typeof author?.name === 'string' ? author.name.trim() : '';
+  const firstName = authorName.split(/\s+/)[0] || 'Unknown';
+  const displayedName = firstName.length > 10 ? `${firstName.slice(0, 8)}...` : firstName;
+
   return (
     <Link href={`/authors/${author.id}`} className={styles.item}>
       <div className={styles.avatarWrapper}>
-    <Image
-      src={getAvatarSrc(author.avatarUrl)}
-      alt={author.name}
-      fill
-      loading="eager"
-      className={styles.avatar}
-      sizes="(min-width: 768px) 262px, 148px"
-    />
-  </div>
+        <Image
+          src={getAvatarSrc(author.avatarUrl)}
+          alt={authorName || 'Unknown author'}
+          fill
+          loading="eager"
+          className={styles.avatar}
+          sizes="(min-width: 768px) 262px, 148px"
+        />
+      </div>
       <p className={styles.name}>{displayedName}</p>
     </Link>
   );

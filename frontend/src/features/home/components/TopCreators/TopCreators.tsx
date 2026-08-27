@@ -42,20 +42,25 @@ export const TopCreators = () => {
         </div>
 
         <ul className={styles.list}>
-          {creators.map((creator) => (
-            <li key={creator.id} className={styles.item}>
-              <div className={styles.avatarWrapper}>
-                <Image
-                  src={getAvatarSrc(creator.avatarUrl)}
-                  alt={creator.name}
-                  fill
-                  sizes="(min-width: 1440px) 160px, (min-width: 768px) 160px, 148px"
-                  className={styles.avatar}
-                />
-              </div>
-              <h3 className={styles.name}> {creator.name.trim().split(/\s+/)[0].slice(0, 10)}</h3>
-            </li>
-          ))}
+          {creators.map((creator) => {
+            const creatorName = typeof creator.name === "string" ? creator.name.trim() : "Unknown creator";
+            const displayName = creatorName ? creatorName.split(/\s+/)[0].slice(0, 10) : "Unknown";
+
+            return (
+              <li key={creator.id} className={styles.item}>
+                <div className={styles.avatarWrapper}>
+                  <Image
+                    src={getAvatarSrc(creator.avatarUrl)}
+                    alt={creatorName}
+                    fill
+                    sizes="(min-width: 1440px) 160px, (min-width: 768px) 160px, 148px"
+                    className={styles.avatar}
+                  />
+                </div>
+                <h3 className={styles.name}>{displayName}</h3>
+              </li>
+            );
+          })}
         </ul>
       </Container>
     </section>

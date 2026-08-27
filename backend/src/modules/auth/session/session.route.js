@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import { logoutSessionController, refreshSessionController } from './session.controller.js';
-import { validateSessionCookies } from './session.validation.js';
 
 export const sessionRouter = Router();
 
-sessionRouter.post('/', validateSessionCookies, refreshSessionController);
+// No auth cookies is a valid anonymous state. The controller returns 204.
+sessionRouter.post('/', refreshSessionController);
 sessionRouter.delete('/', logoutSessionController);

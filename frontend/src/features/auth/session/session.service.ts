@@ -1,28 +1,38 @@
 // frontend/src/features/auth/session/session.service.ts
 
-import { api } from "@/lib/api/client";
-import type { CurrentUserResponse, SessionResponse } from "./session.types";
+import axios from 'axios';
+import { api } from '@/lib/api/client';
+import type { CurrentUserResponse, SessionResponse } from './session.types';
 
 export async function restoreSession(): Promise<{
-  user: CurrentUserResponse["data"];
+  user: CurrentUserResponse['data'];
   accessToken: string;
-}> {
-  const sessionResponse = await api.post<SessionResponse>("/auth/session");
+} | null> {
+  try {
+    const sessionResponse = await api.post<SessionResponse>('/auth/session');
 
-  const accessToken = sessionResponse.data.data.accessToken;
+    if (sessionResponse.status === 204 || !sessionResponse.data?.data?.accessToken) {
+      return null;
+    }
 
-  const userResponse = await api.get<CurrentUserResponse>("/users/me", {
-    headers: {
-      Authorization: `Bearer ${accessToken}`,
-    },
-  });
+    const accessToken = sessionResponse.data.data.accessToken;
 
-  return {
-    user: userResponse.data.data,
-    accessToken,
-  };
+    const userResponse = await api.get<CurrentUserResponse>('/users/me', {
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
+
+    return {
+      user: userResponse.data.data,
+      accessToken,
+    };
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response?.status === 401) {
+      return null;
+    }
+    throw error;
+  }
 }
 
 export async function logout(): Promise<void> {
-  await api.delete("/auth/session");
+  await api.delete('/auth/session');
 }
