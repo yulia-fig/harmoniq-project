@@ -1,146 +1,142 @@
 # Harmoniq
 
-## Про проєкт
+## About the Project
 
-**Harmoniq** — командний Fullstack-проєкт, який виконується в межах навчальної програми GoIT.
+**Harmoniq** is a team Fullstack project developed as part of the GoIT educational program.
 
-Мета команди — реалізувати проєкт відповідно до технічного завдання, дотримуючись єдиного процесу розробки, стандартів коду та правил командної взаємодії.
+The team's goal is to implement the project according to the technical requirements while following a consistent development process, coding standards, and team collaboration rules.
 
 ---
 
-## Посилання
+## Links
 
 ### GitHub
 
-https://github.com/vitaliypolets/project-webcrafters-03.git
+https://github.com/yulia-fig/harmoniq-project
 
-### Демо проєкту
+## Technology Stack
 
-https://project-webcrafters-03-frontend.vercel.app
-
-## Технологічний стек
-
-| Категорія          | Технології                                                        |
-| ------------------ | ----------------------------------------------------------------- |
-| Frontend           | HTML5, CSS3, TypeScript, React, Next.js (App Router), CSS Modules |
-| Frontend API Layer | Next.js Route Handlers (proxy/BFF до Express Backend)             |
-| Backend            | Node.js, Express, JavaScript                                      |
-| База даних         | MongoDB, Mongoose                                                 |
-| Робота з API       | REST API, Axios, TanStack Query                                   |
-| Авторизація        | JWT, Bcrypt                                                       |
-| Форми              | Formik                                                            |
-| Валідація          | Yup                                                               |
-| Global State       | Zustand                                                           |
-| Повідомлення       | react-hot-toast                                                   |
-| Upload             | Multer, Cloudinary                                                |
-| Інструменти        | Git, GitHub, npm, ESLint, Prettier, VS Code                       |
-| Дизайн             | Figma                                                             |
-| Деплой             | Vercel / Render                                                   |
-
-### Правила використання
-
-- Axios використовується у frontend service/API layer для запитів до `/api/...`.
-- TanStack Query використовується для server state, кешування та мутацій.
-- Next.js Route Handlers використовують `fetch` / `proxyToBackend` для проксіювання запитів до Express Backend.
-- Formik + Yup використовуються для форм та їх валідації.
-- Zustand використовується для глобального client state.
-- react-hot-toast використовується для toast-повідомлень.
-- `alert()` для повідомлень користувачу не використовується.
-- Multer + Cloudinary використовуються для завантаження зображень.
-
----
-
-## Архітектура
-
-Проєкт організований як monorepo та складається з двох основних частин:
-
-- frontend/ — Next.js застосунок на базі App Router;
-- backend/ — окремий REST API на Node.js та Express.
-
-Next.js Route Handlers розміщуються у frontend-частині та використовуються як proxy/BFF між клієнтською частиною застосунку та Express Backend.
-
-Express Backend відповідає за бізнес-логіку, авторизацію, роботу з даними та взаємодію з MongoDB через Mongoose.
-
-## Основні принципи
-
-- Використовується сучасний стек технологій для розробки Fullstack-застосунку.
-- Frontend реалізований на Next.js (App Router), а Backend — як окремий REST API на Node.js + Express.
-- Взаємодія між клієнтом і сервером здійснюється через REST API.
-- Контроль версій здійснюється за допомогою Git та GitHub.
-- Для забезпечення єдиного стилю коду використовуються ESLint і Prettier.
-
----
-
-## Документація
-
-Перед початком роботи кожен учасник команди повинен ознайомитися з актуальними документами. Канонічні назви файлів:
-
-| Документ | Призначення |
+| Category | Technologies |
 | --- | --- |
-| `README.md` | Загальна інформація про проєкт та навігація по документації |
-| `TEAM_RULES.md` | Правила роботи команди |
-| `GIT_WORKFLOW.md` | Git, Pull Request та production workflow |
-| `OWNERSHIP_MAP.md` | Канонічні ownership-зони та структура проєкту |
-| `API_CONTRACT.md` | Канонічні REST API endpoints, request/response contracts |
-| `API_CONVENTIONS.md` | Спільні HTTP/API conventions |
-| `DATABASE_ARTICLE_CONTRACT.md` | MongoDB/Mongoose Article contract і міграція legacy data |
-| `FRONTEND_LAYOUT_GUIDE.md` | Shared UI, layout, responsive та frontend integration rules |
-| `TL_MASTER_LIST.md` | Централізований TL/shared-core стан проєкту |
+| Frontend | HTML5, CSS3, TypeScript, React, Next.js (App Router), CSS Modules |
+| Frontend API Layer | Next.js Route Handlers (proxy/BFF to Express Backend) |
+| Backend | Node.js, Express, JavaScript |
+| Database | MongoDB, Mongoose |
+| API | REST API, Axios, TanStack Query |
+| Authentication | JWT, Bcrypt |
+| Forms | Formik |
+| Validation | Yup |
+| Global State | Zustand |
+| Notifications | react-hot-toast |
+| Upload | Multer, Cloudinary |
+| Tools | Git, GitHub, npm, ESLint, Prettier, VS Code |
+| Design | Figma |
+| Deployment | Vercel / Render |
+
+### Usage Rules
+
+- Axios is used in the frontend service/API layer for requests to `/api/...`.
+- TanStack Query is used for server state, caching, and mutations.
+- Next.js Route Handlers use `fetch` / `proxyToBackend` to proxy requests to the Express Backend.
+- Formik + Yup are used for forms and their validation.
+- Zustand is used for global client state.
+- react-hot-toast is used for toast notifications.
+- `alert()` is not used for user-facing notifications.
+- Multer + Cloudinary are used for image uploads.
 
 ---
 
-## Початок роботи
+## Architecture
 
-1. Ознайомитися з документацією.
-3. Створити власну feature-гілку.
-4. Розпочати виконання своєї задачі.
+The project is organized as a monorepo and consists of two main parts:
+
+- `frontend/` — a Next.js application based on the App Router;
+- `backend/` — a separate REST API built with Node.js and Express.
+
+Next.js Route Handlers are located in the frontend and are used as a proxy/BFF between the client application and the Express Backend.
+
+The Express Backend is responsible for business logic, authentication, data processing, and interaction with MongoDB through Mongoose.
+
+## Core Principles
+
+- A modern technology stack is used to develop the Fullstack application.
+- The frontend is implemented with Next.js (App Router), while the backend is a separate REST API built with Node.js + Express.
+- Communication between the client and server is handled through a REST API.
+- Version control is managed with Git and GitHub.
+- ESLint and Prettier are used to maintain a consistent code style.
 
 ---
 
-## Комунікація
+## Documentation
 
-Основний канал комунікації команди — **Slack**.
-Резервний канал комунікації команди — **Telegram**.
-У разі виникнення питань щодо реалізації, архітектури або організації роботи необхідно звернутися до Team Lead або обговорити питання в командному чаті.
+Before starting work, every team member should review the current documentation. Canonical file names:
+
+| Document | Purpose |
+| --- | --- |
+| `README.md` | General project information and documentation navigation |
+| `TEAM_RULES.md` | Team workflow rules |
+| `GIT_WORKFLOW.md` | Git, Pull Request, and production workflow |
+| `OWNERSHIP_MAP.md` | Canonical ownership zones and project structure |
+| `API_CONTRACT.md` | Canonical REST API endpoints and request/response contracts |
+| `API_CONVENTIONS.md` | Shared HTTP/API conventions |
+| `DATABASE_ARTICLE_CONTRACT.md` | MongoDB/Mongoose Article contract and legacy data migration |
+| `FRONTEND_LAYOUT_GUIDE.md` | Shared UI, layout, responsive, and frontend integration rules |
+| `TL_MASTER_LIST.md` | Centralized TL/shared-core project state |
 
 ---
 
-## Канонічний API та validation contract
+## Getting Started
 
-Базовий шлях Express Backend:
+1. Review the documentation.
+2. Create your own feature branch.
+3. Start working on your assigned task.
+
+---
+
+## Communication
+
+The team's primary communication channel is **Slack**.
+The backup communication channel is **Telegram**.
+If questions arise regarding implementation, architecture, or project organization, contact the Team Lead or discuss the matter in the team chat.
+
+---
+
+## Canonical API and Validation Contract
+
+Base path for the Express Backend:
 
 ```text
 /api
 ```
 
-Канонічні правила:
+Canonical rules:
 
-- API response використовує `id`; MongoDB `_id` залишається внутрішнім полем.
-- Для User API response використовується `avatarUrl`, а не змішані `avatar` / `avatarUrl`.
-- Невалідний MongoDB ObjectId повертає `400`.
-- Неавторизований private request повертає `401`.
-- Спроба змінити або видалити чужий ресурс повертає `403`.
-- Відсутній ресурс повертає `404`.
-- Upload/Multer validation errors повинні повертати контрольований `4xx`, а не `500`.
-- Private endpoint використовують Bearer access token через shared API client.
-- Frontend validation повинна відповідати Backend validation.
+- API responses use `id`; MongoDB `_id` remains an internal field.
+- User API responses use `avatarUrl`, rather than mixing `avatar` / `avatarUrl`.
+- An invalid MongoDB ObjectId returns `400`.
+- An unauthorized private request returns `401`.
+- An attempt to modify or delete someone else's resource returns `403`.
+- A missing resource returns `404`.
+- Upload/Multer validation errors must return a controlled `4xx`, not `500`.
+- Private endpoints use a Bearer access token through the shared API client.
+- Frontend validation must match Backend validation.
 
 ### Pagination
 
-Канонічні назви:
+Canonical parameter names:
 
 ```text
 page
 perPage
 ```
 
-Для:
+For:
 
 ```text
 GET /api/users
 ```
 
-використовуються:
+use:
 
 ```text
 page
@@ -148,7 +144,7 @@ perPage
 sort
 ```
 
-`limit` не є частиною канонічного `/users` contract.
+`limit` is not part of the canonical `/users` contract.
 
 Top Creators:
 
@@ -156,27 +152,27 @@ Top Creators:
 GET /api/users?page=1&perPage=6&sort=articlesAmount
 ```
 
-Для:
+For:
 
 ```text
 GET /api/articles
 ```
 
-поточна реалізація додатково підтримує `filter`, `authorId`, `excludeId` та `limit`.
+the current implementation additionally supports `filter`, `authorId`, `excludeId`, and `limit`.
 
 ### Bookmarks
 
-Канонічне видалення закладки:
+Canonical bookmark deletion:
 
 ```http
 DELETE /api/users/me/bookmarks/:articleId
 ```
 
-`articleId` не передається у DELETE body.
+`articleId` is not passed in the DELETE body.
 
 ### Create Article
 
-Канонічний `multipart/form-data`:
+Canonical `multipart/form-data`:
 
 ```text
 title             required, 3..48
@@ -185,7 +181,7 @@ publicationDate   required, YYYY-MM-DD
 image             required, JPEG/PNG/WEBP, max 1 MB
 ```
 
-Клієнт не передає:
+The client does not send:
 
 ```text
 authorId
@@ -196,9 +192,9 @@ imageUrl
 imagePublicId
 ```
 
-Автор визначається з authenticated user.
+The author is determined from the authenticated user.
 
-`description` формується Backend із `article`.
+`description` is generated by the Backend from `article`.
 
 ### PATCH Article
 
@@ -211,47 +207,47 @@ publicationDate
 image
 ```
 
-Усі поля optional, але потрібно передати щонайменше одне поле або image.
+All fields are optional, but at least one field or an image must be provided.
 
-Якщо передано поле, воно використовує ті самі validation constraints, що й Create Article.
+If a field is provided, it uses the same validation constraints as Create Article.
 
 ---
 
 ## API Ownership
 
-| Owner              | Endpoint                                                                        |
-| ------------------ | ------------------------------------------------------------------------------- |
-| №2                 | `POST /api/auth/register`, check-email mode                                     |
-| №3                 | `POST /api/auth/login`                                                          |
-| №4                 | `POST/DELETE /api/auth/session`                                                 |
-| №5                 | `GET/PATCH /api/users/me`                                                       |
-| №6                 | `GET /api/users`                                                                |
-| №7                 | `GET /api/users/:userId`                                                        |
-| №8                 | `GET /api/users/:userId/articles`                                               |
-| №9                 | `GET/POST /api/users/me/bookmarks`, `DELETE /api/users/me/bookmarks/:articleId` |
-| №10                | `GET /api/articles/:articleId`                                                  |
-| №11                | `GET /api/articles`                                                             |
-| №12                | `PATCH/DELETE /api/articles/:articleId`                                         |
-| №13                | `POST /api/articles`                                                            |
-| Team Lead / shared | `GET /api/health`, shared API/auth/validation infrastructure                    |
+| Owner | Endpoint |
+| --- | --- |
+| #2 | `POST /api/auth/register`, check-email mode |
+| #3 | `POST /api/auth/login` |
+| #4 | `POST/DELETE /api/auth/session` |
+| #5 | `GET/PATCH /api/users/me` |
+| #6 | `GET /api/users` |
+| #7 | `GET /api/users/:userId` |
+| #8 | `GET /api/users/:userId/articles` |
+| #9 | `GET/POST /api/users/me/bookmarks`, `DELETE /api/users/me/bookmarks/:articleId` |
+| #10 | `GET /api/articles/:articleId` |
+| #11 | `GET /api/articles` |
+| #12 | `PATCH/DELETE /api/articles/:articleId` |
+| #13 | `POST /api/articles` |
+| Team Lead / shared | `GET /api/health`, shared API/auth/validation infrastructure |
 
 ---
 
-## Правило зміни контракту
+## Contract Change Rule
 
-Під час stabilization не можна одноосібно змінювати route, query parameter, body/FormData field, response field, validation rule або status code.
+During stabilization, route, query parameter, body/FormData field, response field, validation rule, or status code must not be changed unilaterally.
 
-Порядок:
+Process:
 
-2. Звірити правило з фактичним `develop`.
-3. Розбіжність погодити з Team Lead до реалізації.
-4. Після погодження синхронно оновити Backend, Frontend, shared types, QA cases та документацію.
-5. Не додавати aliases або дублікати параметрів лише для сумісності із застарілою документацією.
+1. Verify the rule against the actual `develop` branch.
+2. Discuss any discrepancy with the Team Lead before implementation.
+3. After approval, update the Backend, Frontend, shared types, QA cases, and documentation synchronously.
+4. Do not add aliases or duplicate parameters solely for compatibility with outdated documentation.
 
 ---
 
-## Актуальність документації
+## Documentation Currency
 
-Документація є частиною проєкту.
+Documentation is part of the project.
 
-У разі зміни процесів розробки або архітектури відповідні документи будуть оновлятися.
+If development processes or architecture change, the relevant documents should be updated accordingly.
