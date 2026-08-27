@@ -21,15 +21,14 @@ export const api = axios.create({
   withCredentials: true,
 });
 
-//Окремий axios instance для refresh
-
+// Refresh uses a separate client so a 401 from /auth/session cannot recurse
+// through the main response interceptor.
 const refreshApi = axios.create({
   baseURL: '/api',
   withCredentials: true,
 });
 
-//спільний refresh promise
-
+// Share one refresh request between concurrent 401 responses.
 let refreshPromise: Promise<string> | null = null;
 
 function shouldSkipRefresh(url?: string): boolean {
@@ -44,33 +43,28 @@ function shouldSkipRefresh(url?: string): boolean {
   );
 }
 
-async function refreshAccessToken(): Promise<string> {
+export async function refreshAccessToken(): Promise<string> {
   if (refreshPromise) {
     return refreshPromise;
   }
 
   refreshPromise = (async () => {
     try {
+      // refreshToken and sessionId are HttpOnly cookies. With credentials
+      // enabled they are sent to the same-origin Next proxy, which forwards
+      // them to the backend.
       const response =
         await refreshApi.post<SessionRefreshResponse>('/auth/session');
 
       const newAccessToken = response.data.data.accessToken;
 
-     //User уже знаходиться в Zustand,оновлюю тільки accessToken
-     
-     useAuthStore.setState({
+      useAuthStore.setState({
         accessToken: newAccessToken,
       });
 
       return newAccessToken;
     } catch (error) {
-
-      //Refresh token/session більше не валідні. 
-      // Локальну auth session очищаємо
-      //AuthGuard/GuestGuard реагують на зміну isAuthenticated
-   
       useAuthStore.getState().clearSession();
-
       throw error;
     } finally {
       refreshPromise = null;
@@ -80,23 +74,19 @@ async function refreshAccessToken(): Promise<string> {
   return refreshPromise;
 }
 
-// додаємо актуальний accessToken із Zustand
-
+// Attach the current access token to every authenticated axios request.
 api.interceptors.request.use((config) => {
   const accessToken = useAuthStore.getState().accessToken;
 
   if (accessToken) {
-    config.headers.set(
-      'Authorization',
-      `Bearer ${accessToken}`,
-    );
+    config.headers.set('Authorization', `Bearer ${accessToken}`);
   }
 
   return config;
 });
 
-// якщо request повернув 401, то робимо refresh session і повторюємо request з новим accessToken   
-
+// On an expired access token, refresh through the HttpOnly cookie session and
+// retry the original request exactly once with the new access token.
 api.interceptors.response.use(
   (response) => response,
 
@@ -152,74 +142,54 @@ async function executeFetch<T>(
 
   const response = await fetch(`/api${path}`, {
     ...init,
-
     credentials: 'include',
-
     headers: {
       ...(init.body instanceof FormData
         ? {}
         : { 'Content-Type': 'application/json' }),
-
+      ...init.headers,
       ...(accessToken
         ? {
             Authorization: `Bearer ${accessToken}`,
           }
         : {}),
-
-      ...init.headers,
     },
   });
 
-  //Для fetch helper також підтримуємо automatic refresh, якщо отримали 401 Unauthorized
- 
   if (
     response.status === 401 &&
     allowRefresh &&
     !shouldSkipRefresh(path)
   ) {
-    try {
-      const newAccessToken = await refreshAccessToken();
+    const newAccessToken = await refreshAccessToken();
 
-      const retryResponse = await fetch(`/api${path}`, {
-        ...init,
+    const retryResponse = await fetch(`/api${path}`, {
+      ...init,
+      credentials: 'include',
+      headers: {
+        ...(init.body instanceof FormData
+          ? {}
+          : { 'Content-Type': 'application/json' }),
+        ...init.headers,
+        Authorization: `Bearer ${newAccessToken}`,
+      },
+    });
 
-        credentials: 'include',
-
-        headers: {
-          ...(init.body instanceof FormData
-            ? {}
-            : { 'Content-Type': 'application/json' }),
-
-          Authorization: `Bearer ${newAccessToken}`,
-
-          ...init.headers,
-        },
-      });
-
-      if (retryResponse.status === 204) {
-        return undefined as T;
-      }
-
-      const retryPayload = await retryResponse
-        .json()
-        .catch(() => null);
-
-      if (!retryResponse.ok) {
-        throw new ApiError(
-          retryResponse.status,
-          retryPayload?.message ?? 'Request failed',
-          retryPayload?.details,
-        );
-      }
-
-      return retryPayload as T;
-    } catch (error) {
-      if (error instanceof ApiError) {
-        throw error;
-      }
-
-      throw error;
+    if (retryResponse.status === 204) {
+      return undefined as T;
     }
+
+    const retryPayload = await retryResponse.json().catch(() => null);
+
+    if (!retryResponse.ok) {
+      throw new ApiError(
+        retryResponse.status,
+        retryPayload?.message ?? 'Request failed',
+        retryPayload?.details,
+      );
+    }
+
+    return retryPayload as T;
   }
 
   if (response.status === 204) {
@@ -243,9 +213,5 @@ export async function apiRequest<T>(
   path: string,
   init: RequestInit = {},
 ): Promise<T> {
-  return executeFetch<T>(
-    path,
-    init,
-    true,
-  );
+  return executeFetch<T>(path, init, true);
 }

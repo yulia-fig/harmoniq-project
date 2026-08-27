@@ -24,7 +24,8 @@ export async function proxyToBackend(
   headers.delete('host');
   headers.delete('content-length');
 
-  // Forward the browser cookies explicitly to the backend.
+  // The browser talks to the same-origin Next proxy. Forward its HttpOnly
+  // auth cookies to the backend explicitly.
   const cookie = request.headers.get('cookie');
   if (cookie) {
     headers.set('cookie', cookie);
@@ -47,9 +48,11 @@ export async function proxyToBackend(
   responseHeaders.delete('content-length');
   responseHeaders.delete('set-cookie');
 
-  // A backend can send multiple Set-Cookie headers. They must be forwarded
-  // separately so the browser can store refreshToken and sessionId correctly.
-  const setCookies = (response.headers as HeadersWithSetCookie).getSetCookie?.() ?? [];
+  // Preserve every Set-Cookie header independently. The backend issues both
+  // refreshToken and sessionId and the browser must receive both cookies.
+  const setCookies =
+    (response.headers as HeadersWithSetCookie).getSetCookie?.() ?? [];
+
   for (const setCookie of setCookies) {
     responseHeaders.append('set-cookie', setCookie);
   }
